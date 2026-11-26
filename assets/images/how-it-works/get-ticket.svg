@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#001845" />
+      <stop offset="60%" stop-color="#002870" />
+      <stop offset="100%" stop-color="#00358a" />
+    </linearGradient>
+    <linearGradient id="busGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000d26" />
+      <stop offset="100%" stop-color="#001f4d" />
+    </linearGradient>
+    <linearGradient id="ticketGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F1F5F9" />
+    </linearGradient>
+    <filter id="shadow3" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Card Background -->
+  <rect width="400" height="250" rx="14" fill="url(#bgGrad3)" />
+
+  <!-- Road & Scenery -->
+  <path d="M 0 170 Q 200 150 400 175 L 400 250 L 0 250 Z" fill="#000c1e" opacity="0.6" />
+  <path d="M 0 195 L 400 195 L 400 250 L 0 250 Z" fill="#000814" />
+  <!-- Road Dash -->
+  <line x1="20" y1="225" x2="380" y2="225" stroke="#00C6FE" stroke-width="3" stroke-dasharray="24 16" opacity="0.5" />
+
+  <!-- Terminal Canopy / Station Architecture in Background -->
+  <path d="M 40 185 C 40 80 160 80 180 185" fill="none" stroke="#00C6FE" stroke-width="2.5" opacity="0.3" />
+  <path d="M 60 185 C 60 100 145 100 165 185" fill="none" stroke="#00C6FE" stroke-width="1.5" opacity="0.2" />
+
+  <!-- LUXURY COACH BUS (Right) -->
+  <g transform="translate(195, 95)" filter="url(#shadow3)">
+    <ellipse cx="95" cy="108" rx="90" ry="8" fill="#000000" opacity="0.5" />
+    <path d="M 10 20 Q 20 5 45 5 L 180 5 Q 195 5 195 25 L 195 90 Q 195 96 185 96 L 15 96 Q 5 96 5 85 L 5 40 Q 5 22 10 20 Z" fill="url(#busGrad3)" stroke="#00C6FE" stroke-width="1.5" />
+    <path d="M 12 22 L 38 10 L 38 48 L 10 48 Z" fill="#00C6FE" opacity="0.85" />
+    <rect x="44" y="10" width="30" height="38" rx="3" fill="#E0F7FE" opacity="0.9" />
+    <rect x="78" y="10" width="30" height="38" rx="3" fill="#E0F7FE" opacity="0.9" />
+    <rect x="112" y="10" width="30" height="38" rx="3" fill="#E0F7FE" opacity="0.9" />
+    <rect x="146" y="10" width="36" height="38" rx="3" fill="#E0F7FE" opacity="0.9" />
+
+    <circle cx="58" cy="24" r="6" fill="#001845" />
+    <circle cx="92" cy="24" r="6" fill="#001845" />
+
+    <path d="M 5 60 L 195 60 L 195 68 L 5 68 Z" fill="#00C6FE" />
+    <text x="80" y="82" fill="#FFFFFF" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="10" letter-spacing="1">TRAVEL 69</text>
+    
+    <polygon points="5,52 14,52 12,60 5,60" fill="#FFEB3B" />
+
+    <!-- Wheels -->
+    <g transform="translate(40, 94)">
+      <circle cx="0" cy="0" r="16" fill="#111111" stroke="#00C6FE" stroke-width="2" />
+      <circle cx="0" cy="0" r="9" fill="#222222" />
+      <circle cx="0" cy="0" r="5" fill="#00C6FE" />
+    </g>
+    <g transform="translate(150, 94)">
+      <circle cx="0" cy="0" r="16" fill="#111111" stroke="#00C6FE" stroke-width="2" />
+      <circle cx="0" cy="0" r="9" fill="#222222" />
+      <circle cx="0" cy="0" r="5" fill="#00C6FE" />
+    </g>
+  </g>
+
+  <!-- SMARTPHONE WITH POP-OUT BOARDING TICKET (Left) -->
+  <g transform="translate(70, 30)" filter="url(#shadow3)">
+    <!-- Phone Body -->
+    <rect x="30" y="20" width="95" height="175" rx="15" fill="#00091a" stroke="#00C6FE" stroke-width="2.5" />
+    <!-- Screen -->
+    <rect x="36" y="26" width="83" height="161" rx="10" fill="#001845" />
+    
+    <!-- Phone Top Notch -->
+    <rect x="62" y="30" width="30" height="3" rx="1.5" fill="#00C6FE" opacity="0.6" />
+
+    <!-- PRINTED E-TICKET POPPING OUT -->
+    <g transform="translate(-15, 30) rotate(-18)" filter="url(#shadow3)">
+      <rect x="0" y="0" width="90" height="120" rx="6" fill="url(#ticketGrad)" stroke="#00C6FE" stroke-width="1.5" />
+      
+      <!-- Ticket Header -->
+      <rect x="0" y="0" width="90" height="24" rx="6" fill="#001845" />
+      <rect x="0" y="16" width="90" height="8" fill="#001845" />
+      <text x="45" y="15" fill="#00C6FE" font-family="'Segoe UI', sans-serif" font-weight="900" font-size="8" text-anchor="middle">TRAVEL 69</text>
+      
+      <!-- Ticket Notches -->
+      <circle cx="0" cy="55" r="5" fill="#001845" />
+      <circle cx="90" cy="55" r="5" fill="#001845" />
+      <line x1="10" y1="55" x2="80" y2="55" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 2" />
+
+      <!-- Ticket Details -->
+      <text x="12" y="38" fill="#001845" font-family="'Segoe UI', sans-serif" font-weight="900" font-size="10">TICKET</text>
+      <text x="12" y="48" fill="#64748B" font-family="'Segoe UI', sans-serif" font-weight="700" font-size="6">PNR: T69-84729</text>
+      
+      <!-- Route -->
+      <text x="12" y="68" fill="#001845" font-family="'Segoe UI', sans-serif" font-weight="800" font-size="7">DHAKA ➔ COX</text>
+      <text x="12" y="78" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="6">SEAT: <tspan fill="#00C6FE" font-weight="900">A1, A2</tspan></text>
+      <text x="12" y="87" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="6">DEPART: 08:30 AM</text>
+
+      <!-- Barcode -->
+      <g transform="translate(10, 94)">
+        <rect x="0" y="0" width="3" height="14" fill="#001845" />
+        <rect x="5" y="0" width="2" height="14" fill="#001845" />
+        <rect x="9" y="0" width="4" height="14" fill="#001845" />
+        <rect x="15" y="0" width="1" height="14" fill="#001845" />
+        <rect x="18" y="0" width="5" height="14" fill="#001845" />
+        <rect x="25" y="0" width="2" height="14" fill="#001845" />
+        <rect x="29" y="0" width="3" height="14" fill="#001845" />
+        <rect x="34" y="0" width="1" height="14" fill="#001845" />
+        <rect x="38" y="0" width="4" height="14" fill="#001845" />
+        <rect x="44" y="0" width="2" height="14" fill="#001845" />
+        <rect x="48" y="0" width="5" height="14" fill="#001845" />
+        <rect x="55" y="0" width="2" height="14" fill="#001845" />
+        <rect x="59" y="0" width="3" height="14" fill="#001845" />
+        <rect x="64" y="0" width="4" height="14" fill="#001845" />
+      </g>
+    </g>
+
+    <!-- Success Checkmark on Phone Bottom -->
+    <circle cx="78" cy="160" r="12" fill="#00C6FE" />
+    <path d="M 72 160 L 76 164 L 84 156" fill="none" stroke="#001845" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

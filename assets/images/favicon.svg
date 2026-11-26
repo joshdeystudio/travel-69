@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      @keyframes spinSpokes {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .rotating-spokes {
+        transform-origin: 50px 50px;
+        animation: spinSpokes 2s linear infinite;
+      }
+    </style>
+  </defs>
+  
+  <!-- Outer Tire Rubber -->
+  <circle cx="50" cy="50" r="46" fill="#001135" stroke="#00C6FE" stroke-width="2.5" />
+  
+  <!-- Tire Treads Pattern -->
+  <circle cx="50" cy="50" r="44" fill="none" stroke="#00C6FE" stroke-width="1.5" stroke-dasharray="3, 5" opacity="0.8" />
+  
+  <!-- Outer Wheel Rim Ring -->
+  <circle cx="50" cy="50" r="34" fill="#0B1C3D" stroke="#00C6FE" stroke-width="2" />
+  
+  <!-- Rotating Wheel Spokes -->
+  <g class="rotating-spokes">
+    <line x1="50" y1="17" x2="50" y2="83" stroke="#00C6FE" stroke-width="3" stroke-linecap="round" />
+    <line x1="17" y1="50" x2="83" y2="50" stroke="#00C6FE" stroke-width="3" stroke-linecap="round" />
+    <line x1="27" y1="27" x2="73" y2="73" stroke="#00C6FE" stroke-width="3" stroke-linecap="round" />
+    <line x1="73" y1="27" x2="27" y2="73" stroke="#00C6FE" stroke-width="3" stroke-linecap="round" />
+    <!-- Lug Nuts on Rim -->
+    <circle cx="50" cy="23" r="2" fill="#FFFFFF" />
+    <circle cx="50" cy="77" r="2" fill="#FFFFFF" />
+    <circle cx="23" cy="50" r="2" fill="#FFFFFF" />
+    <circle cx="77" cy="50" r="2" fill="#FFFFFF" />
+  </g>
+  
+  <!-- Center Hub with Brand Letter 'T' -->
+  <circle cx="50" cy="50" r="18" fill="#001135" stroke="#00C6FE" stroke-width="2.5" />
+  <text x="50" y="58" font-family="-apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="22" font-weight="900" fill="#00C6FE" text-anchor="middle" dominant-baseline="central">T</text>
+</svg>
