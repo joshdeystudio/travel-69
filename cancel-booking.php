@@ -55,11 +55,40 @@ if ($booking['booking_status'] === 'Cancelled') {
     $errors[] = 'This booking has already been cancelled.';
 }
 
-// Check departure time policy: Cannot cancel if trip departure time has passed
+// Check departure time policy & Shohagh-style real-life cancellation slab
 $trip_datetime = strtotime($booking['journey_date'] . ' ' . $booking['departure_time']);
+$hours_remaining = ($trip_datetime - time()) / 3600;
+$total_fare = (float)$booking['total_amount'];
+$fee_percent = 0;
+$refund_percent = 100;
+$policy_tier_label = '';
+
 if ($trip_datetime <= time()) {
     $errors[] = 'This trip has already departed. Past trips cannot be cancelled.';
+    $fee_percent = 100;
+    $refund_percent = 0;
+    $policy_tier_label = 'Departed (Non-Refundable)';
+} elseif ($hours_remaining < 6) {
+    $errors[] = 'Tickets cannot be cancelled less than 6 hours before departure as per our Cancellation Policy.';
+    $fee_percent = 100;
+    $refund_percent = 0;
+    $policy_tier_label = 'Less than 6 hours (Non-Cancellable)';
+} elseif ($hours_remaining < 12) {
+    $fee_percent = 50;
+    $refund_percent = 50;
+    $policy_tier_label = '6–12 hours before departure (50% fee / 50% refund)';
+} elseif ($hours_remaining < 24) {
+    $fee_percent = 25;
+    $refund_percent = 75;
+    $policy_tier_label = '12–24 hours before departure (25% fee / 75% refund)';
+} else {
+    $fee_percent = 10;
+    $refund_percent = 90;
+    $policy_tier_label = '24+ hours before departure (10% fee / 90% refund)';
 }
+
+$cancellation_fee = round($total_fare * ($fee_percent / 100), 2);
+$refund_amount = round($total_fare - $cancellation_fee, 2);
 
 // Handle POST Confirmation of Cancellation
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_cancel']) && empty($errors)) {
@@ -183,8 +212,20 @@ require_once __DIR__ . '/includes/header.php';
 
             <!-- Cancellation Policy Note -->
             <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius-sm); padding: 14px; font-size: 13px; color: #92400e; margin-bottom: 24px;">
-                <strong>Cancellation Policy:</strong><br>
-                Once cancelled, your reserved seats will be instantly freed up for other passengers. Pay at Counter reservations will not incur any penalty.
+                <strong>Cancellation Policy Breakdown:</strong><br>
+                <div style="margin-top: 6px;">
+                    <strong>Applicable Slab:</strong> <?= e($policy_tier_label) ?><br>
+                    <?php if (($booking['payment_method'] ?? 'Pay at Counter') === 'Pay at Counter'): ?>
+                        <strong>Payment Method:</strong> Pay at Counter (Reserved seats will be released with no online refund needed).
+                    <?php else: ?>
+                        <strong>Cancellation Fee (<?= $fee_percent ?>%):</strong> <?= format_bdt($cancellation_fee) ?> &bull;
+                        <strong>Estimated Refund (<?= $refund_percent ?>%):</strong> <?= format_bdt($refund_amount) ?>
+                    <?php endif; ?>
+                </div>
+                <div style="margin-top: 8px; font-size: 12px;">
+                    24h+ before departure: 10% fee | 12–24h: 25% fee | 6–12h: 50% fee | &lt;6h: Non-cancellable.
+                    <a href="terms.php#cancellation-policy" style="color: #001135; font-weight: 700; text-decoration: underline;">View Full Policy &rarr;</a>
+                </div>
             </div>
 
             <?php if (empty($errors)): ?>

@@ -247,6 +247,13 @@ require_once __DIR__ . '/includes/header.php';
                     </p>
                 </div>
 
+                <p class="text-xs text-slate-500 mb-4 text-center">
+                    By confirming this booking, you agree to our
+                    <a href="terms.php" target="_blank" class="text-navy font-semibold underline">Terms &amp; Conditions</a>
+                    and
+                    <a href="terms.php#cancellation-policy" target="_blank" class="text-navy font-semibold underline">Cancellation Policy</a>.
+                </p>
+
                 <button type="submit" class="btn btn-cyan btn-block btn-lg" style="height: 50px;">
                     Confirm Booking & Generate E-Ticket &rarr;
                 </button>
