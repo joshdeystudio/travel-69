@@ -47,6 +47,7 @@ $allowed_routes = [
     'logout.php',
     'about.php',
     'contact.php',
+    'terms.php',
     'admin/index.php',
     'admin/dashboard.php',
     'admin/buses.php',
